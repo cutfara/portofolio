@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontak — Cut Fara Farisya</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 4rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    /* ============ LEFT: Info ============ */
+    .contact-info-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .contact-info-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .contact-info-sub {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .contact-item:last-of-type { margin-bottom: 2rem; }
+
+    .contact-icon {
+      width: 46px; height: 46px;
+      background: var(--gradient-pink);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1rem;
+      flex-shrink: 0;
+      box-shadow: 0 6px 20px rgba(201,75,114,0.28);
+    }
+
+    .contact-detail { flex: 1; }
+
+    .contact-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    .contact-value a {
+      color: var(--text-dark);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .contact-value a:hover { color: var(--pink-deep); }
+
+    /* Social links */
+    .contact-socials {
+      border-top: 1px solid var(--glass-border);
+      padding-top: 1.5rem;
+    }
+
+    .social-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 0.8rem;
+    }
+
+    .social-row {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 100px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      border: 1.5px solid var(--glass-border);
+      text-decoration: none;
+      transition: var(--transition);
+      background: var(--bg-card);
+    }
+
+    .social-link:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink-mid);
+      color: var(--pink-deep);
+      transform: translateY(-2px);
+    }
+
+    /* ============ RIGHT: Form ============ */
+    .contact-form-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 2.8rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .form-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-light);
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-mid);
+      letter-spacing: 0.5px;
+      margin-bottom: 0.45rem;
+    }
+
+    .form-label span {
+      color: var(--pink-deep);
+    }
+
+    .form-control {
+      width: 100%;
+      background: rgba(255,255,255,0.6);
+      border: 1.5px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 0.8rem 1.1rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+    [data-theme="dark"] .form-control {
+      background: rgba(38, 18, 28, 0.6);
+    }
+
+    .form-control::placeholder {
+      color: var(--text-light);
+      font-size: 0.88rem;
+    }
+
+    .form-control:focus {
+      border-color: var(--pink-main);
+      box-shadow: 0 0 0 4px rgba(224, 112, 144, 0.12);
+    }
+
+    .form-control.error {
+      border-color: #e05060;
+      box-shadow: 0 0 0 4px rgba(224, 80, 96, 0.10);
+    }
+
+    .form-error {
+      display: none;
+      font-size: 0.75rem;
+      color: #e05060;
+      margin-top: 0.3rem;
+    }
+
+    .form-error.show { display: block; }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 130px;
+    }
+
+    /* Topic chips */
+    .topic-group {
+      margin-bottom: 1.3rem;
+    }
+
+    .topic-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+    }
+
+    .topic-chip {
+      background: transparent;
+      border: 1.5px solid var(--glass-border);
+      border-radius: 100px;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: var(--transition);
+    }
+
+    .topic-chip:hover,
+    .topic-chip.selected {
+      background: var(--gradient-pink);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    /* Submit button area */
+    .form-submit-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .form-note {
+      font-size: 0.78rem;
+      color: var(--text-light);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    /* Success banner */
+    .success-banner {
+      display: none;
+      background: linear-gradient(135deg, rgba(92,184,92,0.12), rgba(76,174,76,0.08));
+      border: 1px solid rgba(92,184,92,0.3);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.4rem;
+      font-size: 0.9rem;
+      color: #3a8a3a;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    [data-theme="dark"] .success-banner { color: #7dcc7d; }
+
+    .success-banner.show {
+      display: flex;
+    }
+
+    /* ============ FAQ/Map Section ============ */
+    .extra-section {
+      margin-top: 5rem;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .faq-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 1.5rem 1.6rem;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .faq-card:hover { transform: translateY(-3px); border-color: var(--pink-mid); }
+
+    .faq-q {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .faq-q-icon { color: var(--pink-deep); flex-shrink: 0; margin-top: 2px; }
+
+    .faq-a {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 900px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .form-row     { grid-template-columns: 1fr; }
+      .faq-grid     { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="page-loader"><div class="loader-logo">CFF.</div><div class="loader-track"><div class="loader-fill"></div></div></div>
+
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">CFF.</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="about.html">Tentang</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Proyek</a></li>
+      <li><a href="design.html">Desain</a></li>
+      <li><a href="experience.html">Pengalaman</a></li>
+      <li><a href="contact.html" class="active">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-dark-toggle" id="darkToggle"><i class="fas fa-moon" id="darkIcon"></i></button>
+      <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="index.html">Beranda</a><a href="about.html">Tentang Saya</a>
+    <a href="skills.html">Skills</a><a href="projects.html">Proyek</a>
+    <a href="design.html">Design Portfolio</a><a href="experience.html">Pengalaman</a>
+    <a href="contact.html" class="active">Kontak</a>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <span class="section-tag"><i class="fas fa-envelope"></i> &nbsp; Kontak</span>
+        <h1 class="section-title">Mari <span>Terhubung!</span></h1>
+        <p class="section-desc" style="margin:0 auto;">
+          Punya proyek menarik, ingin berkolaborasi, atau sekadar menyapa? Saya senang mendengar dari kamu!
+        </p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-inner">
+
+        <div class="contact-grid">
+
+          <!-- ============ LEFT: Info ============ -->
+          <div class="reveal from-left">
+            <div class="contact-info-card">
+              <div class="contact-info-title">Info Kontak</div>
+              <p class="contact-info-sub">
+                Saya biasanya membalas pesan dalam 1×24 jam. Jangan ragu untuk menghubungi saya!
+              </p>
+
+              <div class="contact-item">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <div class="contact-detail">
+                  <div class="contact-label">Email</div>
+                  <div class="contact-value">
+                    <a href="mailto:farafarisyac@gmail.com">farafarisyac@gmail.com</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" style="background:linear-gradient(135deg,#25d366,#128c7e);">
+                  <i class="fab fa-whatsapp"></i>
+                </div>
+                <div class="contact-detail">
+                  <div class="contact-label">WhatsApp</div>
+                  <div class="contact-value">
+                    <a href="https://wa.me/6285178505332" target="_blank">+62 851-7850-5332</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" style="background:linear-gradient(135deg,#c8a8e0,#a080c8);">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="contact-detail">
+                  <div class="contact-label">Lokasi</div>
+                  <div class="contact-value">Medan, Sumatera Utara, Indonesia</div>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="contact-icon" style="background:linear-gradient(135deg,#f09060,#e07040);">
+                  <i class="fas fa-clock"></i>
+                </div>
+                <div class="contact-detail">
+                  <div class="contact-label">Jam Aktif</div>
+                  <div class="contact-value">Senin – Sabtu, 08.00 – 21.00 WIB</div>
+                </div>
+              </div>
+
+              <!-- Social -->
+              <div class="contact-socials">
+                <div class="social-label">Temukan saya di</div>
+                <div class="social-row">
+                  <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                  <a href="#" class="social-link"><i class="fab fa-github"></i> GitHub</a>
+                  <a href="#" class="social-link"><i class="fab fa-dribbble"></i> Dribbble</a>
+                  <a href="#" class="social-link"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============ RIGHT: Form ============ -->
+          <div class="reveal from-right" style="transition-delay:0.1s">
+            <div class="contact-form-card">
+              <div class="form-title">Kirim Pesan 💌</div>
+              <p class="form-subtitle">Isi formulir di bawah ini dan saya akan segera menghubungi kamu balik.</p>
+
+              <!-- Success banner (muncul setelah submit) -->
+              <div class="success-banner" id="successBanner">
+                <i class="fas fa-check-circle"></i>
+                Pesan berhasil dikirim! Saya akan membalas segera. Terima kasih 😊
+              </div>
+
+              <form id="contactForm" novalidate>
+
+                <!-- Row: Nama & Email -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label">Nama Lengkap <span>*</span></label>
+                    <input
+                      type="text"
+                      id="fieldName"
+                      class="form-control"
+                      placeholder="Nama kamu..."
+                      required
+                    />
+                    <div class="form-error" id="errName">Nama tidak boleh kosong.</div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label">Email <span>*</span></label>
+                    <input
+                      type="email"
+                      id="fieldEmail"
+                      class="form-control"
+                      placeholder="email@contoh.com"
+                      required
+                    />
+                    <div class="form-error" id="errEmail">Masukkan email yang valid.</div>
+                  </div>
+                </div>
+
+                <!-- Topik -->
+                <div class="topic-group">
+                  <label class="form-label">Topik Pesan</label>
+                  <div class="topic-chips" id="topicChips">
+                    <button type="button" class="topic-chip" onclick="selectTopic(this)">💼 Kolaborasi Proyek</button>
+                    <button type="button" class="topic-chip" onclick="selectTopic(this)">🎨 Jasa Desain</button>
+                    <button type="button" class="topic-chip" onclick="selectTopic(this)">💻 Web Development</button>
+                    <button type="button" class="topic-chip" onclick="selectTopic(this)">📋 Hiring / Rekrutmen</button>
+                    <button type="button" class="topic-chip" onclick="selectTopic(this)">💬 Sekedar Menyapa</button>
+                    <button type="button" class="topic-chip" onclick="selectTopic(this)">🔧 Lainnya</button>
+                  </div>
+                </div>
+
+                <!-- Subjek -->
+                <div class="form-group">
+                  <label class="form-label">Subjek</label>
+                  <input
+                    type="text"
+                    id="fieldSubject"
+                    class="form-control"
+                    placeholder="Subjek pesan kamu..."
+                  />
+                </div>
+
+                <!-- Pesan -->
+                <div class="form-group">
+                  <label class="form-label">Pesan <span>*</span></label>
+                  <textarea
+                    id="fieldMessage"
+                    class="form-control"
+                    placeholder="Ceritakan lebih lanjut tentang kebutuhan atau ide kamu..."
+                    required
+                  ></textarea>
+                  <div class="form-error" id="errMessage">Pesan tidak boleh kosong.</div>
+                </div>
+
+                <!-- Submit -->
+                <div class="form-submit-area">
+                  <div class="form-note">
+                    <i class="fas fa-lock"></i> Informasimu aman bersama saya.
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-submit">
+                    <i class="fas fa-paper-plane"></i> &nbsp;Kirim Pesan
+                  </button>
+                </div>
+
+              </form>
+            </div>
+          </div>
+
+        </div><!-- end .contact-grid -->
+
+        <!-- ============ FAQ Section ============ -->
+        <div class="extra-section">
+          <div class="reveal" style="text-align:center;">
+            <span class="section-tag"><i class="fas fa-question-circle"></i> &nbsp; FAQ</span>
+            <h2 class="section-title">Pertanyaan yang <span>Sering Ditanya</span></h2>
+          </div>
+          <div class="faq-grid">
+
+            <div class="faq-card reveal" style="transition-delay:0.05s">
+              <div class="faq-q">
+                <i class="fas fa-chevron-right faq-q-icon"></i>
+                Apakah kamu menerima proyek freelance?
+              </div>
+              <div class="faq-a">
+                Ya! Saya terbuka untuk proyek freelance di bidang UI/UX Design, desain grafis, dan
+                pengembangan tampilan web. Silakan hubungi saya untuk diskusi lebih lanjut.
+              </div>
+            </div>
+
+            <div class="faq-card reveal" style="transition-delay:0.10s">
+              <div class="faq-q">
+                <i class="fas fa-chevron-right faq-q-icon"></i>
+                Berapa lama proses pengerjaan proyek?
+              </div>
+              <div class="faq-a">
+                Tergantung kompleksitas proyek. Untuk desain sederhana biasanya 3–5 hari kerja,
+                sedangkan proyek yang lebih besar bisa 2–4 minggu. Saya selalu komunikatif soal timeline.
+              </div>
+            </div>
+
+            <div class="faq-card reveal" style="transition-delay:0.15s">
+              <div class="faq-q">
+                <i class="fas fa-chevron-right faq-q-icon"></i>
+                Tools apa yang kamu gunakan untuk desain?
+              </div>
+              <div class="faq-a">
+                Saya menggunakan Figma untuk UI/UX dan prototyping, Canva untuk desain grafis cepat,
+                serta Draw.io untuk diagram alur dan wireframe sistem.
+              </div>
+            </div>
+
+            <div class="faq-card reveal" style="transition-delay:0.20s">
+              <div class="faq-q">
+                <i class="fas fa-chevron-right faq-q-icon"></i>
+                Apakah kamu tersedia untuk kerja full-time?
+              </div>
+              <div class="faq-a">
+                Ya, saya sedang mencari peluang kerja full-time. Saya juga terbuka untuk
+                posisi remote maupun di Medan dan sekitarnya.
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+
+  <footer id="footer">
+    <div class="footer-logo">CFF.</div>
+    <nav class="footer-nav">
+      <a href="about.html">Tentang</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Proyek</a>
+      <a href="design.html">Desain</a>
+      <a href="experience.html">Pengalaman</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="footer-socials">
+      <a href="mailto:farafarisyac@gmail.com" class="footer-social-btn"><i class="fas fa-envelope"></i></a>
+      <a href="https://wa.me/6285178505332" target="_blank" class="footer-social-btn"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="footer-social-btn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="footer-social-btn"><i class="fab fa-github"></i></a>
+    </div>
+    <p class="footer-copy">© 2025 Cut Fara Farisya — Designed with 💗 in Medan</p>
+  </footer>
+
+  <button id="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+  <script src="js/script.js"></script>
+  <script>
+    /* ---- Topic chip selection ---- */
+    function selectTopic(el) {
+      document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+    }
+
+    /* ---- Form validation & submit ---- */
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      let valid = true;
+
+      const name    = document.getElementById('fieldName');
+      const email   = document.getElementById('fieldEmail');
+      const message = document.getElementById('fieldMessage');
+
+      // Reset errors
+      ['fieldName','fieldEmail','fieldMessage'].forEach(id => {
+        document.getElementById(id).classList.remove('error');
+      });
+      ['errName','errEmail','errMessage'].forEach(id => {
+        document.getElementById(id).classList.remove('show');
+      });
+
+      // Validate name
+      if (!name.value.trim()) {
+        name.classList.add('error');
+        document.getElementById('errName').classList.add('show');
+        valid = false;
+      }
+
+      // Validate email
+      const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!email.value.trim() || !emailReg.test(email.value)) {
+        email.classList.add('error');
+        document.getElementById('errEmail').classList.add('show');
+        valid = false;
+      }
+
+      // Validate message
+      if (!message.value.trim()) {
+        message.classList.add('error');
+        document.getElementById('errMessage').classList.add('show');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      // Submit simulation
+      const btn = this.querySelector('.btn-submit');
+      const originalHTML = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> &nbsp;Mengirim...';
+      btn.disabled = true;
+
+      setTimeout(() => {
+        document.getElementById('successBanner').classList.add('show');
+        btn.innerHTML = originalHTML;
+        btn.disabled = false;
+        this.reset();
+        document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('selected'));
+        window.scrollTo({ top: document.querySelector('.contact-form-card').offsetTop - 100, behavior: 'smooth' });
+
+        setTimeout(() => {
+          document.getElementById('successBanner').classList.remove('show');
+        }, 6000);
+      }, 1600);
+    });
+  </script>
+</body>
+</html>

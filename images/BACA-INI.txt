@@ -1,0 +1,34 @@
+Folder ini untuk menyimpan semua gambar yang digunakan di website.
+Baca file PANDUAN.md untuk daftar lengkap nama file yang dibutuhkan.
+
+DAFTAR GAMBAR YANG PERLU DITAMBAHKAN:
+======================================
+
+📁 FOTO DIRI:
+  - fara-profile.jpg   (400x400px) → dipakai di halaman utama
+  - fara-about.jpg     (400x500px) → dipakai di halaman Tentang
+
+📁 PREVIEW PROYEK:
+  - project-deteksi-daun.jpg  (600x360px)
+  - project-whatsapp.jpg      (600x360px)
+  - project-absensi.jpg       (600x360px)
+
+📁 GALERI DESAIN:
+  - design-1.jpg  (600x800px) → Poster
+  - design-2.jpg  (600x800px) → Cover Buku
+  - design-3.jpg  (600x400px) → Landing Page
+  - design-4.jpg  (600x600px) → Social Media
+  - design-5.jpg  (600x800px) → UI/UX Mockup
+  - design-6.jpg  (600x600px) → Brand Identity
+  - design-7.jpg  (600x800px) → Infographic
+  - design-8.jpg  (600x400px) → UI Design
+
+📁 LOGO (opsional):
+  - logo-herba-hero.png   (80x80px, PNG transparan)
+  - logo-koramil.png      (80x80px, PNG transparan)
+  - logo-uma.png          (80x80px, PNG transparan)
+
+📁 SERTIFIKAT:
+  - sertifikat-1.jpg  (600x420px)
+  - sertifikat-2.jpg  (600x420px)
+  - sertifikat-3.jpg  (600x420px)

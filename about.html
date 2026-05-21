@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tentang Saya — Cut Fara Farisya</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3.5rem;
+    }
+
+    /* ============ LEFT: Foto + Info Card ============ */
+    .about-left {}
+
+    /* =====================================================
+       📸 FOTO ABOUT ME
+       Langkah:
+       1. Simpan foto di folder: images/
+       2. Nama file: fara-about.jpg
+       3. Ukuran ideal: 400x500px (portrait)
+       4. Hapus div.img-placeholder, uncomment <img>
+       ===================================================== */
+    .about-photo-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      border-radius: 28px 60px 28px 60px;
+      overflow: hidden;
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-pink);
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+
+    .about-photo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+
+    /* Placeholder - hapus setelah gambar ditambahkan */
+    .about-photo-wrap .img-placeholder {
+      width: 100%; height: 100%;
+      min-height: 300px;
+      border-radius: 0;
+      border: none;
+    }
+
+    /* Info stats di bawah foto */
+    .about-stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .about-stat-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.1rem;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      background: var(--gradient-pink);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+    }
+
+    .stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-light);
+      margin-top: 0.25rem;
+    }
+
+    /* ============ RIGHT: Content ============ */
+    .about-right {}
+
+    .about-bio {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.9;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Info list */
+    .about-info-list {
+      list-style: none;
+      margin: 2rem 0;
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .about-info-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      font-size: 0.92rem;
+      color: var(--text-mid);
+    }
+
+    .info-icon {
+      width: 36px; height: 36px;
+      background: rgba(201, 75, 114, 0.09);
+      border-radius: var(--radius-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink-deep);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-size: 0.73rem;
+      color: var(--text-light);
+    }
+
+    .info-val {
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    /* Soft skills chips */
+    .soft-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1.5rem;
+    }
+
+    /* CTA */
+    .about-cta {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+    }
+
+    /* Education Card */
+    .edu-section { margin-top: 5rem; }
+
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4rem;
+      margin-top: 2.5rem;
+    }
+
+    .edu-card {
+      background: var(--gradient-card);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: var(--gradient-pink);
+      border-radius: 4px 0 0 4px;
+    }
+
+    .edu-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-pink); }
+
+    .edu-period {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--pink-deep);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    .edu-school {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .edu-major {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 0.6rem;
+    }
+
+    .edu-badge {
+      display: inline-block;
+      background: rgba(201,75,114,0.09);
+      color: var(--pink-deep);
+      padding: 0.2rem 0.7rem;
+      border-radius: 100px;
+      font-size: 0.73rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .edu-grid   { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <div id="page-loader">
+    <div class="loader-logo">CFF.</div>
+    <div class="loader-track"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">CFF.</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="about.html" class="active">Tentang</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Proyek</a></li>
+      <li><a href="design.html">Desain</a></li>
+      <li><a href="experience.html">Pengalaman</a></li>
+      <li><a href="contact.html">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-dark-toggle" id="darkToggle"><i class="fas fa-moon" id="darkIcon"></i></button>
+      <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="index.html">Beranda</a>
+    <a href="about.html" class="active">Tentang Saya</a>
+    <a href="skills.html">Skills</a>
+    <a href="projects.html">Proyek</a>
+    <a href="design.html">Design Portfolio</a>
+    <a href="experience.html">Pengalaman</a>
+    <a href="contact.html">Kontak</a>
+  </div>
+
+  <div class="page-wrapper">
+
+    <!-- Page Banner -->
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <span class="section-tag"><i class="fas fa-user"></i> &nbsp; Tentang Saya</span>
+        <h1 class="section-title">Kenalan dengan <span>Fara!</span></h1>
+        <p class="section-desc" style="margin:0 auto;">Lulusan Teknik Informatika yang bersemangat menciptakan pengalaman digital yang bermakna.</p>
+      </div>
+    </div>
+
+    <!-- About Content -->
+    <section class="section">
+      <div class="section-inner">
+        <div class="about-grid">
+
+          <!-- LEFT -->
+          <div class="about-left reveal from-left">
+
+            <!-- =====================================================
+                 📸 FOTO ABOUT ME
+                 File: images/fara-about.jpg
+                 Ukuran: 400x500px (portrait/tegak)
+                 
+                 Cara pakai:
+                 1. Taruh foto di folder images/
+                 2. Uncomment tag <img> di bawah
+                 3. Hapus div class="img-placeholder"
+                 ===================================================== -->
+            <div class="about-photo-wrap">
+              <img src="images/fara-about.jpeg" alt="Cut Fara Farisya" />
+
+              <div class="img-placeholder">
+                <span class="ph-icon">📸</span>
+                <strong>Foto Profil (About)</strong>
+                <span class="ph-name">images/fara-about.jpg</span>
+                <small style="color:var(--text-light);margin-top:4px;">Ukuran ideal: 400×500px</small>
+              </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="about-stats-grid">
+              <div class="about-stat-card">
+                <div class="stat-num">3.67</div>
+                <div class="stat-lbl">IPK / 4.0</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="stat-num">3.5</div>
+                <div class="stat-lbl">Tahun Studi</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="stat-num">3+</div>
+                <div class="stat-lbl">Proyek Selesai</div>
+              </div>
+              <div class="about-stat-card">
+                <div class="stat-num">2+</div>
+                <div class="stat-lbl">Tahun Pengalaman</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT -->
+          <div class="about-right reveal from-right">
+            <span class="section-tag"><i class="fas fa-sparkles"></i> &nbsp; Bio</span>
+            <h2 class="section-title">Halo, <span>Saya Fara!</span></h2>
+
+            <p class="about-bio">
+              Saya adalah <strong>Cut Fara Farisya</strong>, lulusan Teknik Informatika dari Universitas Medan Area
+              yang menyelesaikan studi dalam waktu <strong>3,5 tahun</strong> dengan predikat
+              <strong>Cum Laude (IPK 3.67)</strong>.
+            </p>
+            <p class="about-bio">
+              Saya memiliki kemampuan dalam membangun tampilan web menggunakan <strong>HTML dan CSS</strong>,
+              serta memahami dasar-dasar pemrograman dengan <strong>Python dan PHP</strong>. Dalam proses
+              perancangan, saya terbiasa menggunakan <strong>Figma</strong>, Canva, dan Draw.io untuk
+              membuat desain dan alur kerja yang terstruktur.
+            </p>
+            <p class="about-bio">
+              Saya suka membuat tampilan yang <em>sederhana, rapi, dan mudah dipahami</em> — karena
+              desain terbaik adalah yang terasa alami bagi penggunanya.
+            </p>
+
+            <!-- Info List -->
+            <ul class="about-info-list">
+              <li class="about-info-item">
+                <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div>
+                  <div class="info-label">Pendidikan</div>
+                  <div class="info-val">S1 Teknik Informatika — Universitas Medan Area</div>
+                </div>
+              </li>
+              <li class="about-info-item">
+                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <div>
+                  <div class="info-label">Lokasi</div>
+                  <div class="info-val">Medan, Sumatera Utara, Indonesia</div>
+                </div>
+              </li>
+              <li class="about-info-item">
+                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                <div>
+                  <div class="info-label">Email</div>
+                  <div class="info-val">farafarisyac@gmail.com</div>
+                </div>
+              </li>
+              <li class="about-info-item">
+                <div class="info-icon"><i class="fas fa-phone"></i></div>
+                <div>
+                  <div class="info-label">Telepon / WhatsApp</div>
+                  <div class="info-val">0851-7850-5332</div>
+                </div>
+              </li>
+              <li class="about-info-item">
+                <div class="info-icon"><i class="fas fa-briefcase"></i></div>
+                <div>
+                  <div class="info-label">Status</div>
+                  <div class="info-val">Open to Work ✅</div>
+                </div>
+              </li>
+            </ul>
+
+            <!-- Soft Skills -->
+            <div>
+              <p style="font-size:0.82rem;color:var(--text-light);font-weight:600;margin-bottom:0.6rem;">KEMAMPUAN PERSONAL</p>
+              <div class="soft-skills">
+                <span class="chip"><i class="fas fa-comments"></i> Komunikatif</span>
+                <span class="chip"><i class="fas fa-lightbulb"></i> Problem Solving</span>
+                <span class="chip"><i class="fas fa-users"></i> Team Work</span>
+                <span class="chip"><i class="fas fa-file-alt"></i> Administrasi</span>
+                <span class="chip chip-purple"><i class="fas fa-camera"></i> Photo & Video Editing</span>
+                <span class="chip chip-purple"><i class="fas fa-paint-brush"></i> UI/UX Design</span>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="about-cta">
+              <a href="contact.html" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i> Hubungi Saya
+              </a>
+              <a href="skills.html" class="btn btn-outline">
+                <i class="fas fa-bolt"></i> Lihat Skills
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Education Section -->
+        <div class="edu-section">
+          <div class="reveal" style="text-align:center;">
+            <span class="section-tag"><i class="fas fa-graduation-cap"></i> &nbsp; Pendidikan</span>
+            <h2 class="section-title">Riwayat <span>Pendidikan</span></h2>
+          </div>
+
+          <div class="edu-grid">
+            <div class="edu-card reveal" style="transition-delay:0.1s">
+              <div class="edu-period">2021 — 2025</div>
+              <div class="edu-school">Universitas Medan Area</div>
+              <div class="edu-major">S1 Teknik Informatika</div>
+              <span class="edu-badge">⭐ Cum Laude — IPK 3.67/4.0</span>
+            </div>
+            <div class="edu-card reveal" style="transition-delay:0.2s">
+              <div class="edu-period">2017 — 2020</div>
+              <div class="edu-school">SMA Negeri 1 Ranto Peureulak</div>
+              <div class="edu-major">Jurusan Ilmu Pengetahuan Alam (IPA)</div>
+              <span class="edu-badge">Lulus Tahun 2020</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-logo">CFF.</div>
+    <nav class="footer-nav">
+      <a href="about.html">Tentang</a>
+      <a href="skills.html">Skills</a>
+      <a href="projects.html">Proyek</a>
+      <a href="design.html">Desain</a>
+      <a href="experience.html">Pengalaman</a>
+      <a href="contact.html">Kontak</a>
+    </nav>
+    <div class="footer-socials">
+      <a href="mailto:farafarisyac@gmail.com" class="footer-social-btn"><i class="fas fa-envelope"></i></a>
+      <a href="https://wa.me/6285178505332" target="_blank" class="footer-social-btn"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="footer-social-btn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="footer-social-btn"><i class="fab fa-github"></i></a>
+    </div>
+    <p class="footer-copy">© 2025 Cut Fara Farisya — Designed with 💗 in Medan</p>
+  </footer>
+
+  <button id="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+  <script src="js/script.js"></script>
+</body>
+</html>
