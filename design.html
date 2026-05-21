@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Design Portfolio — Cut Fara Farisya</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+
+    /* ============================================================
+       GRID GALERI
+       ============================================================ */
+    .design-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.2rem;
+      margin-top: 2rem;
+    }
+
+    .design-item {
+      border-radius: var(--radius);
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .design-item:hover { transform: translateY(-6px); box-shadow: var(--shadow-pink); }
+
+    .design-item.tall   { aspect-ratio: 3 / 4; }
+    .design-item.square { aspect-ratio: 1 / 1; }
+    .design-item.wide   { aspect-ratio: 4 / 3; }
+
+    /* Gambar cover (thumbnail pertama tiap kartu) */
+    .design-item .cover-img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .design-item:hover .cover-img { transform: scale(1.07); }
+
+    /* Placeholder kalau belum ada gambar */
+    .design-item .img-placeholder {
+      width: 100%; height: 100%;
+      border-radius: 0;
+      border: 2px dashed var(--pink-mid);
+    }
+
+    /* Badge jumlah foto */
+    .item-count-badge {
+      position: absolute;
+      top: 0.8rem; left: 0.8rem;
+      background: rgba(0,0,0,0.45);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 100px;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      z-index: 2;
+    }
+
+    /* Overlay info */
+    .design-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(201,75,114,0.88) 0%, rgba(140,60,100,0.4) 50%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.2rem;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    .design-item:hover .design-overlay { opacity: 1; }
+
+    .overlay-open-btn {
+      position: absolute;
+      top: 0.8rem; right: 0.8rem;
+      width: 34px; height: 34px;
+      background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(8px);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 0.85rem;
+    }
+
+    .overlay-title {
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .overlay-sub {
+      color: rgba(255,255,255,0.75);
+      font-size: 0.73rem;
+    }
+
+    /* ============================================================
+       LIGHTBOX / CAROUSEL
+       ============================================================ */
+    #lightbox {
+      display: none;
+      position: fixed; inset: 0;
+      z-index: 9000;
+      background: rgba(10, 4, 8, 0.92);
+      backdrop-filter: blur(12px);
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    #lightbox.open { display: flex; }
+
+    /* Close */
+    #lb-close {
+      position: absolute;
+      top: 1.2rem; right: 1.2rem;
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.3s;
+      z-index: 10;
+    }
+
+    #lb-close:hover { background: rgba(201,75,114,0.6); }
+
+    /* Inner wrapper */
+    .lb-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 820px;
+      gap: 1rem;
+    }
+
+    /* Header */
+    .lb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 0 0.5rem;
+    }
+
+    .lb-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .lb-counter {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.55);
+      background: rgba(255,255,255,0.08);
+      padding: 0.25rem 0.75rem;
+      border-radius: 100px;
+    }
+
+    /* Image stage */
+    .lb-stage {
+      position: relative;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lb-img {
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 16px;
+      object-fit: contain;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      display: block;
+    }
+
+    #lb-img.fade-out {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+
+    /* Prev / Next buttons */
+    .lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px; height: 46px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1.5px solid rgba(255,255,255,0.2);
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.25s, transform 0.25s;
+      z-index: 5;
+    }
+
+    .lb-arrow:hover {
+      background: rgba(201,75,114,0.65);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    #lb-prev { left: -1rem; }
+    #lb-next { right: -1rem; }
+
+    /* Hide arrows when only 1 image */
+    .lb-arrow.hidden { display: none; }
+
+    /* Thumbnails strip */
+    .lb-thumbs {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 100%;
+    }
+
+    .lb-thumb {
+      width: 56px; height: 56px;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.25s, transform 0.25s;
+      flex-shrink: 0;
+    }
+
+    .lb-thumb img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Placeholder thumb */
+    .lb-thumb-ph {
+      width: 100%; height: 100%;
+      background: rgba(201,75,114,0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .lb-thumb.active {
+      border-color: var(--pink-main);
+      transform: scale(1.1);
+    }
+
+    .lb-thumb:hover { border-color: rgba(255,255,255,0.4); }
+
+    /* No-image fallback in lightbox */
+    .lb-placeholder {
+      width: 320px; height: 320px;
+      border-radius: 16px;
+      background: rgba(201,75,114,0.12);
+      border: 2px dashed rgba(201,75,114,0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      color: rgba(255,255,255,0.6);
+      font-size: 0.85rem;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    .lb-placeholder .ph-big { font-size: 3rem; }
+    .lb-placeholder code {
+      background: rgba(255,255,255,0.08);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--pink-mid);
+    }
+
+    @media (max-width: 600px) {
+      .design-grid { grid-template-columns: repeat(2, 1fr); }
+      .design-item.wide { aspect-ratio: 1 / 1; }
+      #lb-prev { left: 0.2rem; }
+      #lb-next { right: 0.2rem; }
+      #lb-img  { max-height: 55vh; }
+      .lb-thumb { width: 44px; height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+  <div id="page-loader"><div class="loader-logo">CFF.</div><div class="loader-track"><div class="loader-fill"></div></div></div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="index.html" class="nav-logo">CFF.</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="about.html">Tentang</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="projects.html">Proyek</a></li>
+      <li><a href="design.html" class="active">Desain</a></li>
+      <li><a href="experience.html">Pengalaman</a></li>
+      <li><a href="contact.html">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="btn-dark-toggle" id="darkToggle"><i class="fas fa-moon" id="darkIcon"></i></button>
+      <button class="nav-hamburger" id="hamburger"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+  <div class="nav-mobile-menu" id="mobileMenu">
+    <a href="index.html">Beranda</a><a href="about.html">Tentang Saya</a>
+    <a href="skills.html">Skills</a><a href="projects.html">Proyek</a>
+    <a href="design.html" class="active">Design Portfolio</a>
+    <a href="experience.html">Pengalaman</a><a href="contact.html">Kontak</a>
+  </div>
+
+  <div class="page-wrapper">
+    <div class="page-banner">
+      <div class="page-banner-inner">
+        <span class="section-tag"><i class="fas fa-palette"></i> &nbsp; Desain</span>
+        <h1 class="section-title">Design <span>Portfolio</span></h1>
+        <p class="section-desc" style="margin:0 auto;">
+          Klik salah satu karya untuk melihat koleksi gambar lengkapnya.
+        </p>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="section-inner">
+        <div class="design-grid">
+
+          <!-- ============================================================
+               KARTU 1 — POSTER DESIGN
+               
+               Cara menambahkan gambar poster:
+               1. Simpan semua file poster di folder images/
+               2. Di dalam data-images, tulis nama file dipisah koma
+                  Contoh: data-images="images/poster-1.jpg,images/poster-2.jpg,images/poster-3.jpg"
+               3. Ganti src thumbnail cover di <img class="cover-img">
+               4. Ganti angka di .item-count-badge sesuai jumlah file
+               ============================================================ -->
+          <div class="design-item tall reveal"
+               style="transition-delay:0.05s"
+               data-title="Poster Design"
+               data-images="images/poster-1.jpg,images/poster-2.png,images/poster-3.png,images/poster-4.png,images/poster-5.png"
+               onclick="openGallery(this)">
+
+            <!-- 📸 Thumbnail cover — ganti dengan poster pertama kamu -->
+            <img class="cover-img" src="images/poster-1.jpg" alt="Poster Design" />
+            <div class="img-placeholder">
+              <span class="ph-icon">🌸</span>
+              <strong>Poster Design</strong>
+              <span class="ph-name">images/poster-1.jpg</span>
+            </div>
+            
+
+            <div class="item-count-badge">
+              <i class="fas fa-images"></i> 5 foto
+              <!-- Ganti angka sesuai jumlah poster kamu -->
+            </div>
+            <div class="design-overlay">
+              <div class="overlay-open-btn"><i class="fas fa-expand"></i></div>
+              <div class="overlay-title">Poster Design</div>
+              <div class="overlay-sub">Klik untuk lihat semua poster</div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               KARTU 2 — COVER BUKU
+               data-images: tulis semua file cover kamu dipisah koma
+               ============================================================ -->
+          <div class="design-item tall reveal"
+               style="transition-delay:0.10s"
+               data-title="Cover Buku"
+               data-images="images/cover-1.png,images/cover-2.png,images/cover-3.png,images/cover-4.png,images/cover-5.png,images/cover-6.png"
+               onclick="openGallery(this)">
+
+            <img class="cover-img" src="images/cover-1.png" alt="Cover Buku" />
+            <div class="img-placeholder">
+              <span class="ph-icon">📖</span>
+              <strong>Cover Buku</strong>
+              <span class="ph-name">images/cover-1.jpg</span>
+            </div>
+
+            <div class="item-count-badge"><i class="fas fa-images"></i> 6 foto</div>
+            <div class="design-overlay">
+              <div class="overlay-open-btn"><i class="fas fa-expand"></i></div>
+              <div class="overlay-title">Cover Buku</div>
+              <div class="overlay-sub">Klik untuk lihat semua cover</div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               KARTU 3 — LANDING PAGE
+               ============================================================ -->
+          <div class="design-item wide reveal"
+               style="transition-delay:0.15s"
+               data-title="Landing Page"
+               data-images="images/landing-1.jpg,images/landing-2.jpg,images/landing-3.jpg"
+               onclick="openGallery(this)">
+
+            <!-- <img class="cover-img" src="images/landing-1.jpg" alt="Landing Page" /> -->
+            <div class="img-placeholder">
+              <span class="ph-icon">🖥️</span>
+              <strong>Landing Page</strong>
+              <span class="ph-name">images/landing-1.jpg</span>
+            </div>
+
+            <div class="item-count-badge"><i class="fas fa-images"></i> 3 foto</div>
+            <div class="design-overlay">
+              <div class="overlay-open-btn"><i class="fas fa-expand"></i></div>
+              <div class="overlay-title">Landing Page Design</div>
+              <div class="overlay-sub">Klik untuk lihat semua desain</div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               KARTU 4 — desain gambar
+               ============================================================ -->
+          <div class="design-item square reveal"
+               style="transition-delay:0.20s"
+               data-title="Social Media Feed"
+               data-images="images/design1.png,images/design2.png,images/design3.png,images/design4.png,images/design5.png,images/design6.png,images/design7.png,images/design8.png,images/design9.png,images/design10.png,images/design11.png"
+               onclick="openGallery(this)">
+
+            <img class="cover-img" src="images/design1.png" alt="Social Media Feed" /> 
+            <div class="img-placeholder">
+              <span class="ph-icon">📱</span>
+              <strong>design lainnya</strong>
+              <span class="ph-name">images/feed-1.jpg</span>
+            </div>
+
+            <div class="item-count-badge"><i class="fas fa-images"></i> 11 foto</div>
+            <div class="design-overlay">
+              <div class="overlay-open-btn"><i class="fas fa-expand"></i></div>
+              <div class="overlay-title">Design lainnya</div>
+              <div class="overlay-sub">Klik untuk lihat semua konten</div>
+            </div>
+          </div>
+
+          <!-- ============================================================
+               KARTU 5 — UI/UX MOCKUP
+               ============================================================ -->
+          <div class="design-item tall reveal"
+               style="transition-delay:0.25s"
+               data-title="UI/UX Mockup"
+               data-images="images/ui-1.jpg,images/ui-2.jpg,images/ui-3.jpg"
+               onclick="openGallery(this)">
+
+            <!-- <img class="cover-img" src="images/ui-1.jpg" alt="UI/UX Mockup" /> -->
+            <div class="img-placeholder">
+              <span class="ph-icon">✏️</span>
+              <strong>UI/UX Mockup</strong>
+              <span class="ph-name">images/ui-1.jpg</span>
+            </div>
+
+            <div class="item-count-badge"><i class="fas fa-images"></i> 3 foto</div>
+            <div class="design-overlay">
+              <div class="overlay-open-btn"><i class="fas fa-expand"></i></div>
+              <div class="overlay-title">UI/UX Mockup</div>
+              <div class="overlay-sub">Klik untuk lihat semua mockup</div>
+            </div>
+          </div>
+
+          
+
+        </div><!-- end .design-grid -->
+
+        <!-- Panduan singkat -->
+        <div style="text-align:center; margin-top:2.5rem;" class="reveal">
+          <div style="background:var(--gradient-card); border:1px solid var(--glass-border);
+                      border-radius:var(--radius-sm); padding:1.1rem 2rem;
+                      display:inline-block; max-width:520px;">
+            
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </div><!-- end .page-wrapper -->
+
+  <!-- ============================================================
+       LIGHTBOX CAROUSEL
+       ============================================================ -->
+  <div id="lightbox" onclick="handleLightboxClick(event)">
+    <!-- Close -->
+    <button id="lb-close" onclick="closeGallery()">
+      <i class="fas fa-times"></i>
+    </button>
+
+    <div class="lb-inner">
+      <!-- Header -->
+      <div class="lb-header">
+        <div class="lb-title" id="lb-title">Judul</div>
+        <div class="lb-counter" id="lb-counter">1 / 1</div>
+      </div>
+
+      <!-- Stage -->
+      <div class="lb-stage">
+        <button class="lb-arrow" id="lb-prev" onclick="changeSlide(-1)">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        <!-- Gambar aktif -->
+        <img id="lb-img" src="" alt="" />
+
+        <button class="lb-arrow" id="lb-next" onclick="changeSlide(1)">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+
+      <!-- Thumbnail strip -->
+      <div class="lb-thumbs" id="lb-thumbs"></div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-logo">CFF.</div>
+    <nav class="footer-nav">
+      <a href="about.html">Tentang</a><a href="skills.html">Skills</a>
+      <a href="projects.html">Proyek</a><a href="design.html">Desain</a>
+      <a href="experience.html">Pengalaman</a><a href="contact.html">Kontak</a>
+    </nav>
+    <div class="footer-socials">
+      <a href="mailto:farafarisyac@gmail.com" class="footer-social-btn"><i class="fas fa-envelope"></i></a>
+      <a href="https://wa.me/6285178505332" target="_blank" class="footer-social-btn"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" class="footer-social-btn"><i class="fab fa-linkedin-in"></i></a>
+      <a href="#" class="footer-social-btn"><i class="fab fa-github"></i></a>
+    </div>
+    <p class="footer-copy">© 2025 Cut Fara Farisya — Designed with 💗 in Medan</p>
+  </footer>
+
+  <button id="scroll-top-btn"><i class="fas fa-arrow-up"></i></button>
+  <script src="js/script.js"></script>
+  <script>
+    /* ================================================
+       GALLERY STATE
+       ================================================ */
+    let gallery = [];   // array path gambar yang sedang aktif
+    let gIndex  = 0;    // index gambar yang sedang tampil
+
+    /* ================================================
+       BUKA GALERI
+       Dipanggil saat kartu diklik
+       ================================================ */
+    function openGallery(card) {
+      const title    = card.dataset.title  || 'Galeri';
+      const imgStr   = card.dataset.images || '';
+      gallery = imgStr.split(',').map(s => s.trim()).filter(Boolean);
+      gIndex  = 0;
+
+      // Set judul
+      document.getElementById('lb-title').textContent = title;
+
+      // Buat thumbnail strip
+      buildThumbs();
+
+      // Tampilkan gambar pertama
+      renderSlide(0, false);
+
+      // Tampilkan / sembunyikan panah
+      toggleArrows();
+
+      // Buka lightbox
+      document.getElementById('lightbox').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /* ================================================
+       RENDER SLIDE AKTIF
+       ================================================ */
+    function renderSlide(idx, animate = true) {
+      const img = document.getElementById('lb-img');
+
+      if (animate) {
+        img.classList.add('fade-out');
+        setTimeout(() => {
+          setSlide(idx, img);
+          img.classList.remove('fade-out');
+        }, 200);
+      } else {
+        setSlide(idx, img);
+      }
+
+      // Update counter
+      document.getElementById('lb-counter').textContent =
+        (idx + 1) + ' / ' + gallery.length;
+
+      // Update thumbnail aktif
+      document.querySelectorAll('.lb-thumb').forEach((t, i) => {
+        t.classList.toggle('active', i === idx);
+      });
+    }
+
+    function setSlide(idx, imgEl) {
+      const src = gallery[idx];
+
+      // Coba load gambar; jika gagal tampilkan placeholder
+      const testImg = new Image();
+      testImg.onload = () => {
+        imgEl.src = src;
+        imgEl.style.display = 'block';
+        document.querySelector('.lb-placeholder')?.remove();
+      };
+      testImg.onerror = () => {
+        imgEl.style.display = 'none';
+        showImgPlaceholder(src);
+      };
+      testImg.src = src;
+    }
+
+    /* Placeholder di lightbox kalau file belum ada */
+    function showImgPlaceholder(path) {
+      document.querySelector('.lb-placeholder')?.remove();
+      const el = document.createElement('div');
+      el.className = 'lb-placeholder';
+      el.innerHTML = `
+        <span class="ph-big">📸</span>
+        <strong>Gambar belum ditambahkan</strong>
+        <code>${path}</code>
+        <small style="color:rgba(255,255,255,0.4)">Simpan file di folder images/</small>
+      `;
+      document.querySelector('.lb-stage').appendChild(el);
+    }
+
+    /* ================================================
+       NAVIGASI PANAH
+       ================================================ */
+    function changeSlide(dir) {
+      gIndex = (gIndex + dir + gallery.length) % gallery.length;
+      renderSlide(gIndex, true);
+    }
+
+    function toggleArrows() {
+      const hide = gallery.length <= 1;
+      document.getElementById('lb-prev').classList.toggle('hidden', hide);
+      document.getElementById('lb-next').classList.toggle('hidden', hide);
+    }
+
+    /* ================================================
+       BUAT THUMBNAIL STRIP
+       ================================================ */
+    function buildThumbs() {
+      const strip = document.getElementById('lb-thumbs');
+      strip.innerHTML = '';
+
+      gallery.forEach((src, i) => {
+        const thumb = document.createElement('div');
+        thumb.className = 'lb-thumb' + (i === 0 ? ' active' : '');
+        thumb.onclick = () => {
+          gIndex = i;
+          renderSlide(i, true);
+        };
+
+        // Coba load thumbnail
+        const tImg = new Image();
+        tImg.onload = () => {
+          thumb.innerHTML = `<img src="${src}" alt="thumb ${i+1}" />`;
+        };
+        tImg.onerror = () => {
+          thumb.innerHTML = `<div class="lb-thumb-ph">${i + 1}</div>`;
+        };
+        tImg.src = src;
+
+        strip.appendChild(thumb);
+      });
+    }
+
+    /* ================================================
+       TUTUP GALERI
+       ================================================ */
+    function closeGallery() {
+      document.getElementById('lightbox').classList.remove('open');
+      document.body.style.overflow = '';
+      // Reset gambar agar tidak flash saat buka galeri berikutnya
+      setTimeout(() => {
+        document.getElementById('lb-img').src = '';
+        document.querySelector('.lb-placeholder')?.remove();
+      }, 300);
+    }
+
+    /* Klik background = tutup */
+    function handleLightboxClick(e) {
+      if (e.target === document.getElementById('lightbox')) closeGallery();
+    }
+
+    /* Keyboard: ← → Esc */
+    document.addEventListener('keydown', e => {
+      if (!document.getElementById('lightbox').classList.contains('open')) return;
+      if (e.key === 'ArrowLeft')  changeSlide(-1);
+      if (e.key === 'ArrowRight') changeSlide(1);
+      if (e.key === 'Escape')     closeGallery();
+    });
+
+    /* Swipe support (mobile) */
+    let touchStartX = 0;
+    document.getElementById('lightbox').addEventListener('touchstart', e => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    document.getElementById('lightbox').addEventListener('touchend', e => {
+      const diff = touchStartX - e.changedTouches[0].screenX;
+      if (Math.abs(diff) > 40) changeSlide(diff > 0 ? 1 : -1);
+    }, { passive: true });
+  </script>
+</body>
+</html>
